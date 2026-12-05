@@ -2,18 +2,19 @@ name: deal-bot
 
 on:
   schedule:
-    - cron: "3-59/10 * * * *"   # 10분마다: 가격 오류·0원 알림
-    - cron: "40 22 * * *"       # 매일 07:40 (한국시간): 쿠팡·배민·쿠팡이츠 특가 보고
+    - cron: "3-59/10 * * * *"   # 10분마다: 쿠팡 0원·오류 알림 (+ 오더 보고용 글 모으기)
   workflow_dispatch:            # 오더: Actions 탭 > deal-bot > Run workflow
     inputs:
       mode:
-        description: "report = 특가 보고, alert = 오류·0원 알림"
+        description: "report = 특가 보고, alert = 쿠팡 0원·오류 알림, probe = 게시판 점검"
         type: choice
-        options: [report, alert]
+        options: [report, alert, probe]
         default: report
-  push:                         # 테스트용: 이 브랜치에 봇 코드를 올리면 한 번 돈다
-    branches: [claude/lowest-price-product-search-iulw0u]
-    paths: ["deals/**", ".github/workflows/deal-bot.yml"]
+      platform:
+        description: "보고할 앱"
+        type: choice
+        options: [전체, 쿠팡, 배민, 쿠팡이츠]
+        default: 전체
 
 concurrency:
   group: deal-bot
@@ -36,12 +37,9 @@ jobs:
       - name: 실행
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          MODE: ${{ github.event_name == 'push' && 'both' || github.event.schedule == '40 22 * * *' && 'report' || inputs.mode || 'alert' }}
-        run: python3 deals/deal_bot.py --mode "$MODE" --state deals/state/seen.json
-
-      - name: 게시판 점검 (테스트 때만)
-        if: github.event_name == 'push'
-        run: python3 deals/deal_bot.py --mode probe
+          MODE: ${{ inputs.mode || 'alert' }}
+          PLATFORM: ${{ inputs.platform || '전체' }}
+        run: python3 deals/deal_bot.py --mode "$MODE" --platform "$PLATFORM" --state deals/state/seen.json
 
       - name: 이미 알린 글 목록 저장
         if: always()

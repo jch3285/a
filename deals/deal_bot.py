@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """핫딜 커뮤니티 RSS를 훑어서 두 가지를 한다.
 
-- alert : 제목에 '오류', '0원', '100원'이 들어간 새 글을 찾아 휴대폰(ntfy)으로 바로 알린다.
-- report: 최근 24시간 쿠팡·배민·쿠팡이츠 특가 글을 가격 낮은 순으로 정리해 보낸다.
+- alert : 쿠팡(쿠팡이츠 제외) 글 중 제목에 '0원' 또는 '오류'가 들어간 새 글을 휴대폰(ntfy)으로 바로 알린다.
+- report: 오더할 때만. 최근 24시간 쿠팡·배민·쿠팡이츠 특가 글을 가격 낮은 순으로 정리해 보낸다.
 - both  : 둘 다(테스트용).
 
 표준 라이브러리만 쓴다. 알림은 환경변수 NTFY_TOPIC이 있을 때만 보낸다.
@@ -32,8 +32,8 @@ FEEDS = [
     ("루리웹", "https://bbs.ruliweb.com/market/board/1020/rss"),
 ]
 
-# 가격 오류 의심: '가격오류', '오류', 숫자에 붙지 않은 '0원'·'100원' (10,000원·2,100원은 제외)
-ERROR_RE = re.compile(r"오류|(?<![\d,.])0\s*원|(?<![\d,.])100\s*원")
+# 0원·가격오류 의심: '오류', 숫자에 붙지 않은 '0원' (10,000원·100원은 제외)
+ERROR_RE = re.compile(r"오류|(?<![\d,.])0\s*원")
 PLATFORMS = [("쿠팡이츠", re.compile(r"쿠팡\s*이츠")),
              ("배민", re.compile(r"배민|배달의\s*민족|B마트")),
              ("쿠팡", re.compile(r"쿠팡"))]
@@ -215,7 +215,7 @@ def run_alert(items, topic, state, had_state, now):
     fresh_cutoff = now - timedelta(hours=1)  # 처음 돌 때는 최근 1시간 글만 알림
     hits = []
     for it in items:
-        if not ERROR_RE.search(it["title"]):
+        if platform(it["title"]) != "쿠팡" or not ERROR_RE.search(it["title"]):
             continue
         key = it["link"] or it["title"]
         if key in state["seen"]:
@@ -225,24 +225,25 @@ def run_alert(items, topic, state, had_state, now):
             continue
         hits.append(it)
     for it in hits:
-        push(topic, f"🚨 오류·0원 의심 ({it['source']})", it["title"], it["link"], priority=5)
-    lines = [f"## 🚨 오류·0원 의심 새 글 {len(hits)}건 ({fmt_time(now)} KST)"]
+        push(topic, f"🚨 쿠팡 0원·오류 ({it['source']})", it["title"], it["link"], priority=5)
+    lines = [f"## 🚨 쿠팡 0원·오류 새 글 {len(hits)}건 ({fmt_time(now)} KST)"]
     lines += [f"- [{it['title']}]({it['link']}) · {it['source']} · {fmt_time(it['date'])}" for it in hits]
     summary("\n".join(lines))
 
 
-def run_report(items, topic, now, hours=24, top=20):
+def run_report(items, topic, now, want="전체", hours=24, top=20):
     since = now - timedelta(hours=hours)
+    label = "쿠팡·배민·쿠팡이츠" if want == "전체" else want
     rows = []
     for it in items:
         p = platform(it["title"])
-        if not p or (it["date"] and it["date"] < since):
+        if not p or (want != "전체" and p != want) or (it["date"] and it["date"] < since):
             continue
         rows.append({**it, "platform": p, "price": price(it["title"]),
                      "error": bool(ERROR_RE.search(it["title"]))})
     # 오류 의심 먼저, 그다음 가격 낮은 순(가격 없는 글은 맨 뒤)
     rows.sort(key=lambda r: (not r["error"], r["price"] is None, r["price"] or 0))
-    lines = [f"## 쿠팡·배민·쿠팡이츠 특가 (최근 {hours}시간, {len(rows)}건, {fmt_time(now)} KST 기준)",
+    lines = [f"## {label} 특가 (최근 {hours}시간, {len(rows)}건, {fmt_time(now)} KST 기준)",
              "", "| 순위 | 플랫폼 | 가격 | 제목 | 출처 | 올라온 시각 |", "|---|---|---|---|---|---|"]
     for i, r in enumerate(rows[:top], 1):
         pr = f"{r['price']:,}원" if r["price"] is not None else "-"
@@ -253,10 +254,10 @@ def run_report(items, topic, now, hours=24, top=20):
     # 오더에 대한 답이므로 0건이어도 알림을 보낸다
     if rows:
         msg = "\n".join(f"{i}. [{r['platform']}] {r['title']}" for i, r in enumerate(rows[:10], 1))
-        push(topic, f"오늘 특가 TOP{min(10, len(rows))} (쿠팡·배민·쿠팡이츠)", msg)
+        push(topic, f"{label} 특가 TOP{min(10, len(rows))}", msg)
     else:
-        push(topic, "오늘 특가 0건 (쿠팡·배민·쿠팡이츠)",
-             f"최근 {hours}시간 핫딜 게시판에 쿠팡·배민·쿠팡이츠 글이 아직 없음. 10분마다 계속 모으는 중.")
+        push(topic, f"{label} 특가 0건",
+             f"최근 {hours}시간 핫딜 게시판에 {label} 글이 아직 없음. 10분마다 계속 모으는 중.")
 
 
 # 새 게시판을 붙이기 전에 --mode probe 로 열리는지 확인하는 후보 목록
@@ -291,6 +292,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["alert", "report", "both", "probe"], default="alert")
     ap.add_argument("--state", default="deals/state/seen.json")
+    ap.add_argument("--platform", choices=["전체", "쿠팡", "배민", "쿠팡이츠"], default="전체",
+                    help="report에서 볼 앱")
     args = ap.parse_args()
     if args.mode == "probe":
         return run_probe()
@@ -304,7 +307,7 @@ def main():
         run_alert(items, topic, state, had_state, now)
     remember(state, items, now)
     if args.mode in ("report", "both"):
-        run_report(stored_items(state), topic, now)
+        run_report(stored_items(state), topic, now, args.platform)
     save_state(args.state, state, now)
     if not items:
         sys.exit("수집된 글이 0건: 모든 RSS가 막혔거나 주소가 바뀜")

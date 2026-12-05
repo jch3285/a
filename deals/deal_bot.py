@@ -253,7 +253,8 @@ def run_report(items, topic, now, want="전체", hours=24, top=20):
     summary("\n".join(lines))
     # 오더에 대한 답이므로 0건이어도 알림을 보낸다
     if rows:
-        msg = "\n".join(f"{i}. [{r['platform']}] {r['title']}" for i, r in enumerate(rows[:10], 1))
+        msg = "\n".join(f"{i}. {r['title'] if r['platform'] in r['title'][:12] else '[' + r['platform'] + '] ' + r['title']}"
+                        for i, r in enumerate(rows[:10], 1))
         push(topic, f"{label} 특가 TOP{min(10, len(rows))}", msg)
     else:
         push(topic, f"{label} 특가 0건",

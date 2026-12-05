@@ -24,12 +24,12 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
 
 # (이름, RSS 주소). 하나가 막혀도 나머지는 계속 돈다.
+# 2026-12-05 GitHub Actions에서 점검: 이 셋만 열림. 딜바다·클리앙·에펨코리아·퀘이사존·
+# 아카라이브·쿨엔조이·어미새는 막히거나 RSS가 없어서 뺐다(--mode probe 로 다시 점검 가능).
 FEEDS = [
     ("뽐뿌", "https://www.ppomppu.co.kr/rss.php?id=ppomppu"),
+    ("뽐뿌 쿠폰", "https://www.ppomppu.co.kr/rss.php?id=coupon"),
     ("루리웹", "https://bbs.ruliweb.com/market/board/1020/rss"),
-    ("딜바다", "https://www.dealbada.com/bbs/rss.php?bo_table=deal_domestic"),
-    ("클리앙", "https://www.clien.net/service/board/jirum/rss"),
-    ("에펨코리아", "https://www.fmkorea.com/index.php?mid=hotdeal&act=rss"),
 ]
 
 # 가격 오류 의심: '가격오류', '오류', 숫자에 붙지 않은 '0원'·'100원' (10,000원·2,100원은 제외)
@@ -250,12 +250,13 @@ def run_report(items, topic, now, hours=24, top=20):
 
 # 새 게시판을 붙이기 전에 --mode probe 로 열리는지 확인하는 후보 목록
 CANDIDATES = FEEDS + [
-    ("뽐뿌 쿠폰", "https://www.ppomppu.co.kr/rss.php?id=coupon"),
+    ("딜바다", "https://www.dealbada.com/bbs/rss.php?bo_table=deal_domestic"),
+    ("클리앙", "https://www.clien.net/service/board/jirum/rss"),
+    ("에펨코리아", "https://www.fmkorea.com/index.php?mid=hotdeal&act=rss"),
     ("쿨엔조이", "https://coolenjoy.net/bbs/rss.php?bo_table=jirum"),
     ("퀘이사존", "https://quasarzone.com/bbs/qb_saleinfo/rss"),
     ("아카라이브", "https://arca.live/b/hotdeal?mode=rss"),
     ("어미새", "https://eomisae.co.kr/rss/fs"),
-    ("딜바다2", "https://www.dealbada.com/bbs/rss.php?bo_table=deal_domestic&encode=utf8"),
 ]
 
 

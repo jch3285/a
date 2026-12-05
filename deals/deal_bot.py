@@ -164,40 +164,59 @@ def summary(md):
 
 
 def load_state(path):
+    """state = {"seen": {글키: 알린시각}, "items": {글키: 글}}. 실행마다 캐시로 이어받는다."""
     try:
         with open(path, encoding="utf-8") as f:
-            return json.load(f), True
+            data = json.load(f)
     except (OSError, ValueError):
-        return {}, False
+        return {"seen": {}, "items": {}}, False
+    if "seen" not in data:  # 예전 형식(글키: 시각)
+        data = {"seen": data, "items": {}}
+    data.setdefault("items", {})
+    return data, True
 
 
 def save_state(path, state, now):
-    cutoff = (now - timedelta(days=3)).timestamp()
-    state = {k: v for k, v in state.items() if v >= cutoff}
+    seen_cut = (now - timedelta(days=3)).timestamp()
+    item_cut = (now - timedelta(hours=48)).timestamp()
+    state = {"seen": {k: v for k, v in state["seen"].items() if v >= seen_cut},
+             "items": {k: v for k, v in state["items"].items() if v["ts"] >= item_cut}}
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(state, f, ensure_ascii=False)
+
+
+def remember(state, items, now):
+    """RSS는 최신 15~30건만 주므로, 실행마다 본 글을 쌓아 24시간 보고에 쓴다."""
+    for it in items:
+        key = it["link"] or it["title"]
+        if key not in state["items"]:
+            d = it["date"] or now
+            state["items"][key] = {"source": it["source"], "title": it["title"],
+                                   "link": it["link"], "ts": d.timestamp()}
+
+
+def stored_items(state):
+    return [{**v, "date": datetime.fromtimestamp(v["ts"], KST)} for v in state["items"].values()]
 
 
 def fmt_time(d):
     return d.astimezone(KST).strftime("%m/%d %H:%M") if d else "-"
 
 
-def run_alert(items, topic, state_path, now):
-    state, had_state = load_state(state_path)
+def run_alert(items, topic, state, had_state, now):
     fresh_cutoff = now - timedelta(hours=1)  # 처음 돌 때는 최근 1시간 글만 알림
     hits = []
     for it in items:
         if not ERROR_RE.search(it["title"]):
             continue
         key = it["link"] or it["title"]
-        if key in state:
+        if key in state["seen"]:
             continue
-        state[key] = now.timestamp()
+        state["seen"][key] = now.timestamp()
         if not had_state and it["date"] and it["date"] < fresh_cutoff:
             continue
         hits.append(it)
-    save_state(state_path, state, now)
     for it in hits:
         push(topic, f"🚨 오류·0원 의심 ({it['source']})", it["title"], it["link"], priority=5)
     lines = [f"## 🚨 오류·0원 의심 새 글 {len(hits)}건 ({fmt_time(now)} KST)"]
@@ -229,20 +248,52 @@ def run_report(items, topic, now, hours=24, top=20):
         push(topic, f"오늘 특가 TOP{min(10, len(rows))} (쿠팡·배민·쿠팡이츠)", msg)
 
 
+# 새 게시판을 붙이기 전에 --mode probe 로 열리는지 확인하는 후보 목록
+CANDIDATES = FEEDS + [
+    ("뽐뿌 쿠폰", "https://www.ppomppu.co.kr/rss.php?id=coupon"),
+    ("쿨엔조이", "https://coolenjoy.net/bbs/rss.php?bo_table=jirum"),
+    ("퀘이사존", "https://quasarzone.com/bbs/qb_saleinfo/rss"),
+    ("아카라이브", "https://arca.live/b/hotdeal?mode=rss"),
+    ("어미새", "https://eomisae.co.kr/rss/fs"),
+    ("딜바다2", "https://www.dealbada.com/bbs/rss.php?bo_table=deal_domestic&encode=utf8"),
+]
+
+
+def run_probe():
+    for name, url in CANDIDATES:
+        try:
+            raw, cs = fetch(url)
+            got = parse_feed(decode(raw, cs), name)
+            dated = [it for it in got if it["date"]]
+            span = (f"{fmt_time(min(i['date'] for i in dated))}~{fmt_time(max(i['date'] for i in dated))}"
+                    if dated else "날짜없음")
+            plat = sum(1 for i in got if platform(i["title"]))
+            print(f"[{name}] OK {len(got)}건(쿠팡·배민 {plat}) {span} | " + " / ".join(i["title"][:40] for i in got[:3]))
+        except urllib.error.HTTPError as e:
+            print(f"[{name}] 실패 HTTP {e.code}")
+        except Exception as e:
+            print(f"[{name}] 실패 {type(e).__name__}: {str(e)[:80]}")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["alert", "report", "both"], default="alert")
+    ap.add_argument("--mode", choices=["alert", "report", "both", "probe"], default="alert")
     ap.add_argument("--state", default="deals/state/seen.json")
     args = ap.parse_args()
+    if args.mode == "probe":
+        return run_probe()
     topic = os.environ.get("NTFY_TOPIC", "").strip()
-    os.makedirs(os.path.dirname(args.state) or ".", exist_ok=True)
     now = datetime.now(KST)
+    state, had_state = load_state(args.state)
     items = collect(FEEDS)
-    print(f"총 {len(items)}건 수집, 알림 {'켜짐' if topic else '꺼짐(NTFY_TOPIC 없음)'}", file=sys.stderr)
-    if args.mode in ("report", "both"):
-        run_report(items, topic, now)
+    print(f"총 {len(items)}건 수집, 쌓인 글 {len(state['items'])}건, "
+          f"알림 {'켜짐' if topic else '꺼짐(NTFY_TOPIC 없음)'}", file=sys.stderr)
     if args.mode in ("alert", "both"):
-        run_alert(items, topic, args.state, now)
+        run_alert(items, topic, state, had_state, now)
+    remember(state, items, now)
+    if args.mode in ("report", "both"):
+        run_report(stored_items(state), topic, now)
+    save_state(args.state, state, now)
     if not items:
         sys.exit("수집된 글이 0건: 모든 RSS가 막혔거나 주소가 바뀜")
 

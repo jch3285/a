@@ -39,6 +39,10 @@ jobs:
           MODE: ${{ github.event_name == 'push' && 'both' || github.event.schedule == '40 22 * * *' && 'report' || inputs.mode || 'alert' }}
         run: python3 deals/deal_bot.py --mode "$MODE" --state deals/state/seen.json
 
+      - name: 게시판 점검 (테스트 때만)
+        if: github.event_name == 'push'
+        run: python3 deals/deal_bot.py --mode probe
+
       - name: 이미 알린 글 목록 저장
         if: always()
         uses: actions/cache/save@v4

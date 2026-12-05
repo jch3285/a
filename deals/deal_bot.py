@@ -43,10 +43,17 @@ DECL_RE = re.compile(r"^\s*<\?xml[^>]*\?>", re.S)
 ENC_RE = re.compile(rb"encoding=[\"']([A-Za-z0-9_\-]+)[\"']")
 
 
-def fetch(url, timeout=15):
+def fetch(url, timeout=20, tries=2):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/rss+xml, application/xml, text/xml, */*"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read(), r.headers.get_content_charset()
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read(), r.headers.get_content_charset()
+        except urllib.error.HTTPError:
+            raise  # 막힌 곳은 다시 해도 똑같다
+        except (urllib.error.URLError, TimeoutError):
+            if attempt == tries - 1:
+                raise
 
 
 def decode(raw, header_charset):
@@ -243,9 +250,13 @@ def run_report(items, topic, now, hours=24, top=20):
         title = r["title"].replace("|", "/")
         lines.append(f"| {i} | {r['platform']} | {pr} | {mark}[{title}]({r['link']}) | {r['source']} | {fmt_time(r['date'])} |")
     summary("\n".join(lines))
+    # 오더에 대한 답이므로 0건이어도 알림을 보낸다
     if rows:
         msg = "\n".join(f"{i}. [{r['platform']}] {r['title']}" for i, r in enumerate(rows[:10], 1))
         push(topic, f"오늘 특가 TOP{min(10, len(rows))} (쿠팡·배민·쿠팡이츠)", msg)
+    else:
+        push(topic, "오늘 특가 0건 (쿠팡·배민·쿠팡이츠)",
+             f"최근 {hours}시간 핫딜 게시판에 쿠팡·배민·쿠팡이츠 글이 아직 없음. 10분마다 계속 모으는 중.")
 
 
 # 새 게시판을 붙이기 전에 --mode probe 로 열리는지 확인하는 후보 목록

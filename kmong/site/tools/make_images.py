@@ -24,7 +24,7 @@ TMP = TOOLS / ".tmp"
 IMG = SITE.parent / "images"
 SAMPLES = [("cafe", "카페"), ("academy", "학원"), ("studio", "1인 스튜디오")]
 
-FONT_LINKS = ('<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">'
+FONT_LINKS = ('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">'
               '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">')
 
 BASE_CSS = """*{box-sizing:border-box;margin:0;padding:0}

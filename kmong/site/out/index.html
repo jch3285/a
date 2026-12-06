@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>샘플 홈페이지 3종</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* VOICE: 가게 사장님에게 건네는 견본첩. 차분하고 실용적으로
+   IDEA: 매장 카운터에 세워 둔 견본 휴대폰
+   PICTURE: 직접 눌러 볼 수 있는 휴대폰 화면 하나 (실제 샘플 페이지)
+   COLOUR and TYPE: 따뜻한 회백색·먹색 바탕, 업종마다 강조색 하나 / Pretendard 네 가지 크기
+   LAYOUT: 제목과 업종 탭 위, 휴대폰 가운데. 좁은 화면에서는 휴대폰 틀 없이 화면을 채움 */
+:root{color-scheme:light dark;--bg:light-dark(#F3F1EE,#141312);--ink:light-dark(#1C1A18,#F2EFEA);--muted:light-dark(#625C56,#ABA59E);--line:light-dark(#DDD8D2,#36322F);--chip:light-dark(#FFFFFF,#201E1C);--ac:#B4532A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+header{max-width:960px;margin:0 auto;padding:28px max(5vw,16px) 4px;text-align:center}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;letter-spacing:-.03em;margin:0 0 8px;text-wrap:balance}
+.note{margin:0;color:var(--muted);font-size:15px}
+.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+.tabs button{font-family:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+.tabs button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.stage{display:grid;justify-items:center;padding:16px 16px 44px}
+.phone{width:min(390px,100%);height:min(820px,calc(100dvh - 200px));min-height:560px;padding:10px;border-radius:46px;background:#0B0B0C;box-shadow:0 40px 70px -30px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06)}
+.phone iframe{display:block;width:100%;height:100%;border:0;border-radius:36px;background:#fff}
+.pts{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:6px;max-width:420px}
+.pts li{display:flex;gap:10px;font-size:15px}
+.pts li:before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--ac)}
+.foot{margin:18px 0 0;color:var(--muted);font-size:13px;text-align:center}
+@media (max-width:600px){
+.stage{padding:12px 10px 36px}
+.phone{width:100%;height:calc(100dvh - 170px);min-height:480px;padding:0;border-radius:0;background:none;box-shadow:none}
+.phone iframe{border-radius:16px;border:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>샘플 홈페이지 3종</h1>
+<p class="note">가상의 가게로 만든 샘플이에요. 화면을 직접 스크롤하고 눌러 보세요.</p>
+<div class="tabs" role="group" aria-label="업종 고르기">
+<button type="button" data-k="cafe">카페</button>
+<button type="button" data-k="academy">학원</button>
+<button type="button" data-k="studio">1인 스튜디오</button>
+</div>
+</header>
+<main class="stage">
+<div class="phone"><iframe id="f" title="샘플 홈페이지"></iframe></div>
+<ul class="pts" id="pts"></ul>
+<p class="foot">전화·카톡·예약 버튼은 샘플이라 실제로 연결되지 않아요.</p>
+</main>
+<script>
+{
+  const S = {
+    cafe: { src: "motungi-coffee/index.html", ac: "#B4532A", pts: ["지금 영업 중인지 자동으로 표시", "전화·길찾기·카톡 버튼이 늘 화면 아래에", "메뉴·가격·영업시간을 한 페이지에"] },
+    academy: { src: "hangeoleum-math/index.html", ac: "#2350E6", pts: ["무료 진단 테스트 신청 버튼", "교습비·학원등록번호 표시 자리", "등록 순서·학부모 후기·자주 묻는 질문"] },
+    studio: { src: "soom-pilates/index.html", ac: "#5E7257", pts: ["체험 수업 예약 버튼 중심", "첫 방문 순서와 강사 소개", "수업료·수업 시간을 한눈에"] }
+  };
+  const frame = document.getElementById("f");
+  const list = document.getElementById("pts");
+  const tabs = [...document.querySelectorAll(".tabs button")];
+  function show(key) {
+    const k = S[key] ? key : "cafe";
+    const s = S[k];
+    if (!frame.src.endsWith(s.src)) frame.src = s.src;
+    document.documentElement.style.setProperty("--ac", s.ac);
+    tabs.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === k)));
+    list.replaceChildren(...s.pts.map(t => { const li = document.createElement("li"); li.textContent = t; return li; }));
+  }
+  tabs.forEach(b => b.addEventListener("click", () => { location.hash = b.dataset.k; show(b.dataset.k); }));
+  addEventListener("hashchange", () => show(location.hash.slice(1)));
+  show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>

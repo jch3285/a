@@ -355,7 +355,7 @@ def build(d, base_url=None):
       f'<meta property="og:description" content="{escape(desc)}">{og_img}')
     w(f'<meta name="theme-color" content="{th["bg"]}"><link rel="icon" href="{favicon}">')
     w('<link rel="preconnect" href="https://cdn.jsdelivr.net">'
-      '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">')
+      '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">')
     if th["head"] == "serif":
         w('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">')
     w(f"<style>{css_vars}{CSS}</style>")

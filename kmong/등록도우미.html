@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>크몽 등록 도우미</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* VOICE: 옆에서 하나씩 짚어 주는 조수. 짧고 분명하게
+   IDEA: 은행 창구의 작성 예시 서류: 칸 이름 옆에 채울 글이 이미 적혀 있다
+   PICTURE: 복사 버튼이 붙은 입력 칸 목록 자체 (맨 위부터 바로 쓰는 도구)
+   COLOUR and TYPE: 흰 바탕, 파랑 하나(#2350E6), 완료는 초록 / Pretendard 네 가지 크기
+   LAYOUT: 한 줄 세로 목록, 단계 카드 4개, 위에 진행 막대 고정 */
+:root{color-scheme:light dark;--bg:light-dark(#F4F6FA,#0F1218);--card:light-dark(#FFFFFF,#171B23);--ink:light-dark(#121722,#EEF1F6);--muted:light-dark(#5A6272,#A3ABB9);--line:light-dark(#DFE4EC,#2A303B);--box:light-dark(#F7F9FC,#11151C);--ac:#2350E6;--ok:#16A34A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(4vw,14px)}
+.top .in{max-width:680px;margin:0 auto}
+.top b{font-size:15px}
+.bar{height:8px;border-radius:99px;background:var(--line);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+main{max-width:680px;margin:0 auto;padding:18px max(4vw,14px) 60px}
+h1{font-size:clamp(26px,6vw,34px);line-height:1.15;letter-spacing:-.03em;margin:4px 0 8px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 18px;font-size:15px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:14px 0;overflow:hidden}
+.step>summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;padding:16px}
+.step>summary::-webkit-details-marker{display:none}
+.num{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ac);color:#fff;font-weight:700}
+.step.done .num{background:var(--ok)}
+.st b{display:block;font-size:17px;line-height:1.3}
+.st span{font-size:13px;color:var(--muted)}
+.body{padding:0 16px 16px;border-top:1px solid var(--line)}
+.where{margin:14px 0 4px;padding:10px 12px;border-radius:12px;background:var(--box);font-size:14px}
+.h{font-size:13px;font-weight:700;color:var(--ac);margin:20px 0 2px}
+.f{padding:12px 0;border-bottom:1px dashed var(--line)}
+.f:last-child{border-bottom:0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lb{font-weight:700;font-size:15px}
+.note{font-size:14px;color:var(--muted);margin-top:4px}
+textarea{display:block;width:100%;margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--box);color:var(--ink);font:16px/1.5 Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;resize:none;overflow:auto}
+button.cp{flex:none;min-height:44px;min-width:76px;padding:0 14px;border-radius:12px;border:0;background:var(--ac);color:#fff;font:700 15px Pretendard,sans-serif;cursor:pointer}
+button.cp.ok{background:var(--ok)}
+button.cp:focus-visible,.done-btn:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.img{display:flex;gap:12px;align-items:center;margin-top:8px}
+.img img{width:96px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:var(--box)}
+.img span{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.done-btn{width:100%;min-height:50px;margin-top:16px;border-radius:14px;border:1.5px solid var(--ok);background:transparent;color:var(--ok);font:700 16px Pretendard,sans-serif;cursor:pointer}
+.step.done .done-btn{background:var(--ok);color:#fff}
+.tip{font-size:13px;color:var(--muted);text-align:center;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><b id="prog">0 / 4 단계 완료</b><div class="bar"><i id="barfill"></i></div></div></div>
+<main>
+<h1>크몽 등록, 복사해서 붙여넣기만 하세요</h1>
+<p class="lead">크몽 앱과 이 페이지를 번갈아 열고, [복사]를 누른 뒤 같은 이름의 칸에 붙여넣으면 됩니다. 이미지는 채팅에 보내 드린 파일을 고르세요. <b>1단계만 해도 판매를 시작할 수 있어요.</b></p>
+<div id="steps"></div>
+<p class="tip">복사가 안 되면 글 상자를 길게 눌러 "전체 선택 → 복사"를 하세요.</p>
+</main>
+<script>
+{
+const T = {
+  desc1: `작은 가게·학원·1인 사업자를 위한 휴대폰용 홈페이지를 만듭니다.
+
+■ 이런 분께 맞아요
+- 네이버 지도에만 가게가 있고, 따로 보여 줄 홈페이지가 없는 사장님
+- 메뉴·가격·위치를 링크 하나로 한 번에 보여 주고 싶은 분
+- 홈페이지 빌더의 매달 나가는 이용료가 부담되는 분
+- 학원 상담 신청을 휴대폰으로 받고 싶은 원장님
+
+■ 다른 곳과 다른 점
+1. 결제 전에 시안부터
+   가게 이름과 업종만 보내 주세요. 사장님 가게 이름이 들어간 첫 화면을 먼저 보여 드리고, 마음에 드실 때만 결제하시면 돼요.
+2. 문구까지 써 드려요
+   원고가 없어도 됩니다. 사진 몇 장과 메뉴판만 있으면 소개글, 메뉴 설명, 버튼 문구를 업종에 맞게 써 드려요.
+3. 월 유지비 0원
+   무료 호스팅에 올려서 주소까지 드려요. 원본 파일도 함께 드려서 언제든 옮기실 수 있어요.
+4. 손님이 바로 연락하게
+   전화·길찾기·카톡 버튼이 화면 아래에 늘 붙어 있어요. 지금 영업 중인지도 자동으로 보여 줘요.
+
+■ 진행 순서
+문의 → 무료 시안 확인 → 결제 → 사진·메뉴 전달 → 완성·주소 전달
+
+■ 준비해 주실 것
+가게 이름, 업종, 전화번호, 주소, 영업시간, 메뉴와 가격, 사진 3~10장
+(사진이 없어도 그림과 색으로 깔끔하게 만들 수 있어요)
+
+■ 안내
+- 원하시는 도메인(예: 우리가게.com)을 쓰려면 도메인 비용이 따로 들어요 (보통 1년에 1~3만원). 연결은 프리미엄에서 도와 드려요.
+- 온라인 결제(쇼핑몰), 회원가입, 게시판 기능은 들어가지 않아요.
+- 사진 촬영과 로고 새로 만들기는 포함되지 않아요.
+- 검색에 잡히도록 기본 설정과 사이트 등록은 해 드리지만, 검색 순위는 약속드릴 수 없어요.`,
+  ask1: `1. 가게(학원) 이름과 업종을 알려 주세요.
+2. 주소와 전화번호를 알려 주세요. 카톡 채널이나 예약 링크가 있으면 함께 보내 주세요.
+3. 영업시간과 쉬는 날을 알려 주세요.
+4. 메뉴(수업)와 가격을 보내 주세요. 메뉴판 사진도 좋아요.
+5. 가게 사진을 보내 주세요 (3~10장, 없으면 "없음").
+6. 손님에게 꼭 알리고 싶은 자랑거리 3가지는 무엇인가요?
+7. 손님이 가장 많이 눌렀으면 하는 버튼은 무엇인가요? (전화 주문, 카톡 문의, 예약, 상담 신청 등)
+8. 원하는 색이나 분위기가 있으면 알려 주세요.`,
+  profile: `안녕하세요, 작은 가게·학원·1인 사업자의 "휴대폰 홈페이지"를 만드는 핸호입니다.
+
+손님은 가게를 휴대폰으로 찾습니다. 메뉴와 가격, 영업시간, 위치를 한 화면에서 보고 바로 전화하거나 길을 찾을 수 있게 만들어 드려요.
+
+이렇게 일해요
+- 결제 전에 시안부터: 가게 이름과 업종만 알려 주시면 첫 화면을 먼저 보여 드려요
+- 문구까지 작성: 원고가 없어도 사진 몇 장과 메뉴판이면 충분해요
+- 월 유지비 0원: 무료 호스팅에 올려 주소까지 드리고, 원본 파일도 드려요
+
+함께 하는 일
+- 가게 소개글·메뉴 설명 (플레이스·인스타·배달앱)
+- 외국인 손님용 영어·중국어 메뉴 문구
+- 매출·지출·재고가 자동 계산되는 가게 장부 엑셀
+
+메시지 주시면 빠르게 답장드릴게요.`,
+  desc2: `손님이 읽고 찾아오게, 가게 소개글과 메뉴 설명을 대신 써 드려요.
+
+■ 이런 분께 맞아요
+- 네이버 플레이스 소개 칸이 비어 있거나 한 줄뿐인 사장님
+- 인스타 프로필, 배달앱 가게 소개를 뭐라고 써야 할지 모르겠는 분
+- 메뉴 이름만 있고 설명이 없는 분
+
+■ 이렇게 써요
+- 가게의 자랑거리 3가지를 먼저 찾고, 손님이 검색할 만한 말을 넣어 씁니다
+- 곳마다 글자 수와 읽는 방식이 달라서 따로따로 맞춰 써요
+- 과장하지 않고, 사장님 말투에 맞춰 씁니다
+
+■ 보내 주실 것
+가게 이름, 업종, 위치(동네), 대표 메뉴 3~10개, 가게 자랑거리 (생각나는 대로 적어 주셔도 돼요)
+
+■ 안내
+- 글만 써 드리는 서비스예요. 등록(붙여 넣기)은 사장님이 해 주세요. 방법은 알려 드려요.
+- 홈페이지가 필요하시면 "가게·학원 모바일 홈페이지" 서비스도 함께 보세요.`,
+  ask2: `1. 가게 이름, 업종, 위치(동네)를 알려 주세요.
+2. 어디에 쓸 글인가요? (네이버 플레이스 / 인스타 / 배달앱 / 기타)
+3. 대표 메뉴와 가격을 알려 주세요.
+4. 가게 자랑거리를 생각나는 대로 적어 주세요.
+5. 원하는 말투가 있나요? (친근하게 / 깔끔하게 / 고급스럽게)`,
+  desc3: `노란 칸에 팔고 쓴 것만 적으면 나머지는 엑셀이 계산해요.
+
+■ 들어 있는 것
+- 매출: 수량 × 단가 자동 계산, 결제수단 고르기
+- 지출: 재료비·임대료·인건비·공과금·광고비·기타 분류별 자동 합계
+- 재고: 남은 수량 자동 계산, 부족하면 빨간색 "주문 필요"
+- 월별 요약: 연도만 바꾸면 월 매출·지출·순이익·이익률과 그래프
+
+■ 이런 분께 맞아요
+카페·식당·네일샵·공방·온라인 판매 등 장부를 공책이나 메모로 쓰는 사장님
+
+■ 안내
+- 엑셀과 구글 스프레드시트 모두에서 열려요.
+- 표준·프리미엄은 지금 쓰는 장부나 메모를 보내 주시면 거기에 맞춰 만들어 드려요.`
+};
+const pkg = (t, n, d, p, days, rev) => [{ h: t }, { l: "패키지 이름", c: n }, { l: "설명", c: d }, { l: "가격 (숫자만)", c: p }, { l: "작업일 · 수정 횟수", n: `${days}일 · ${rev}회 (목록에서 고르세요)` }];
+const faq = [
+  ["시안은 정말 결제 전에 받을 수 있나요?", "네. 가게 이름, 업종, 원하는 분위기를 메시지로 보내 주시면 첫 화면 시안을 이미지로 보내 드려요."],
+  ["가게 사진이 없어요.", "사진 없이도 그림과 색으로 깔끔하게 만들어 드려요. 나중에 사진이 생기면 수정으로 넣어 드립니다."],
+  ["매달 내는 돈이 있나요?", "없어요. 무료 호스팅에 올려 드려요. 따로 도메인을 원하실 때만 도메인 비용이 들어요."],
+  ["메뉴나 가격이 바뀌면요?", "수정 횟수 안에서는 무료로 고쳐 드려요. 프리미엄은 완성 후 30일 동안 간단한 수정을 해 드립니다."],
+  ["PC에서도 보이나요?", "네. 휴대폰을 먼저 생각해서 만들고, PC에서도 보기 좋게 맞춰 드려요."]
+];
+const pf = (n, title, imgs, desc) => [{ h: `포트폴리오 ${n}` }, { l: "제목", c: title }, ...imgs.map(i => ({ l: "이미지", img: i })), { l: "설명", c: desc }, { l: "고객사·의뢰인 칸이 있으면", c: "샘플 작업 (의뢰인 없음)" }];
+
+const STEPS = [
+  { t: "홈페이지 서비스 등록", s: "가장 중요 · 약 15분", where: "크몽 앱 → 내 프로필 → 서비스 → \"서비스 등록하기\" (앱에 메뉴가 없으면 휴대폰 인터넷으로 kmong.com에 로그인해서 하세요)", f: [
+    { l: "카테고리", n: "IT·프로그래밍 → 홈페이지(웹 제작) → 랜딩페이지. 이름이 조금 다르면 '랜딩페이지·원페이지'와 가장 가까운 칸을 고르세요." },
+    { l: "제목", c: "결제 전에 시안부터, 가게·학원 모바일 홈페이지" },
+    { l: "제목 (글자 수가 넘친다고 나오면 이걸로)", c: "가게·학원 모바일 홈페이지, 결제 전 시안 제공" },
+    { l: "검색 키워드", c: "랜딩페이지, 원페이지, 홈페이지 제작, 반응형 홈페이지, 소상공인 홈페이지, 학원 홈페이지, 카페 홈페이지, 모바일 홈페이지" },
+    { l: "대표 이미지", img: "1_대표이미지_홈페이지.png" },
+    ...pkg("가격 · STANDARD", "기본", "한 페이지 5칸 (첫 화면·특징·메뉴/가격·위치·문의) + 문구 작성", "49000", "3", "2"),
+    ...pkg("가격 · DELUXE", "표준", "8칸까지 (사진·후기·자주 묻는 질문 추가) + QR 포스터 + 검색 등록", "99000", "4", "3"),
+    ...pkg("가격 · PREMIUM", "프리미엄", "표준 전부 + 상담·예약 신청서 + 영어 또는 중국어 페이지 + 30일 간단 수정", "169000", "5", "5"),
+    { l: "체크 항목이 나오면", n: "반응형 ✔ · 페이지 수 1 · 디자인 포함 ✔ · 기획(문구) 포함 ✔" },
+    { h: "추가 옵션 (없으면 건너뛰기)" },
+    { l: "옵션 1 이름 (20000원 · 0일)", c: "빠른 작업 (다음 날 완성)" },
+    { l: "옵션 2 이름 (10000원 · 1일)", c: "칸(섹션) 1개 추가" },
+    { l: "옵션 3 이름 (30000원 · 1일)", c: "영어 또는 중국어 페이지 추가" },
+    { h: "서비스 설명" },
+    { l: "서비스 설명", c: T.desc1 },
+    { l: "설명에 이미지를 넣을 수 있으면 이 순서로", img: "상세1_차별점.png" },
+    { l: "", img: "상세4_샘플3종.png" },
+    { l: "", img: "상세3_포함내용.png" },
+    { l: "", img: "상세2_진행과정.png" },
+    { l: "", img: "포트폴리오4_홍보키트.png" },
+    { h: "의뢰인 요청사항" },
+    { l: "요청사항 (질문)", c: T.ask1 },
+    { h: "자주 묻는 질문 (질문·답변 칸이 따로면 하나씩)" },
+    ...faq.flatMap(([q, a], i) => [{ l: `질문 ${i + 1}`, c: q }, { l: `답변 ${i + 1}`, c: a }])
+  ]},
+  { t: "포트폴리오 4개", s: "손님이 믿게 만드는 것 · 약 12분", where: "크몽 앱 → 내 프로필 → 포트폴리오 → \"포트폴리오 등록하기\" (4번 반복)", f: [
+    ...pf(1, "카페 모바일 홈페이지 샘플 · 모퉁이 커피", ["포트폴리오1_카페_대표.png", "포트폴리오1_카페_전체화면.jpg"], `가상의 동네 카페로 만든 샘플이에요.
+- 첫 화면에서 "지금 영업 중 · 21:00까지"를 자동으로 보여 줘요
+- 전화·길찾기·카톡 주문 버튼이 화면 아래에 늘 붙어 있어요
+- 메뉴와 가격, 영업시간(오늘 요일 강조), 찾아오는 길을 한 페이지에
+- 휴대폰 화면을 먼저 생각해서 만들고, PC에서도 보기 좋게 맞췄어요`),
+    ...pf(2, "학원 모바일 홈페이지 샘플 · 한걸음 수학학원", ["포트폴리오2_학원_대표.png", "포트폴리오2_학원_전체화면.jpg"], `가상의 수학학원으로 만든 샘플이에요.
+- "무료 진단 테스트 신청" 버튼을 첫 화면과 화면 아래에 배치
+- 수업별 교습비, 학원등록번호를 넣는 자리를 기본으로 마련
+- 등록 순서, 원장 인사, 학부모 후기, 자주 묻는 질문까지 한 페이지에
+- 상담 가능 시간을 자동으로 보여 줘요`),
+    ...pf(3, "필라테스 스튜디오 모바일 홈페이지 샘플 · 숨 필라테스", ["포트폴리오3_1인스튜디오_대표.png", "포트폴리오3_1인스튜디오_전체화면.jpg"], `가상의 1:1 필라테스 스튜디오로 만든 샘플이에요.
+- "체험 수업 예약" 버튼을 중심으로 구성
+- 첫 방문 순서, 강사 소개, 수업료, 수업 시간을 한눈에
+- 네일샵·꽃집·공방처럼 혼자 운영하는 가게에 맞는 차분한 디자인`),
+    ...pf(4, "홈페이지와 함께 드리는 홍보 키트 (QR 포스터 + 링크 미리보기)", ["포트폴리오4_홍보키트.png"], `표준·프리미엄 패키지에 함께 드리는 홍보 키트 샘플이에요.
+- 매장 계산대나 테이블에 붙이는 A4 QR 포스터 (인쇄용 PDF)
+- 카톡·문자로 링크를 보내면 가게 이름과 그림이 들어간 미리보기가 떠요`)
+  ]},
+  { t: "프로필 소개 바꾸기", s: "약 3분", where: "크몽 앱 → 내 프로필 → 소개 \"편집\" (지금 글을 지우고 붙여넣기)", f: [
+    { l: "소개", c: T.profile },
+    { l: "활동 정보 → 연락 가능 시간", n: "실제로 휴대폰을 볼 수 있는 시간으로 (예: 09시~22시). 크몽 앱 알림도 켜 두세요." },
+    { l: "경력·학력", n: "흐리게 보이는 '크몽팀 팀장', '크몽대학교'는 크몽의 예시예요. 사실인 것만 적고, 없으면 비워 두세요." }
+  ]},
+  { t: "서비스 2·3 등록", s: "싼 서비스로 첫 후기 모으기 · 각 약 8분", where: "서비스 1과 같은 화면에서 \"서비스 등록하기\"를 두 번 더", f: [
+    { h: "서비스 2 · 가게 소개글" },
+    { l: "카테고리", n: "문서·글쓰기 → 마케팅 글쓰기(카피라이팅)와 가장 가까운 칸" },
+    { l: "제목", c: "가게 소개글·메뉴 설명, 사장님 대신 써드립니다" },
+    { l: "검색 키워드", c: "가게 소개글, 플레이스 소개글, 메뉴 설명, 카피라이팅, 인스타 소개글, 배달앱 소개글, 소상공인 홍보 문구" },
+    { l: "대표 이미지", img: "2_대표이미지_가게문구.png" },
+    ...pkg("가격 · STANDARD", "소개글 1종", "플레이스·인스타·배달앱 중 1곳 소개글 + 검색 키워드 5개", "9900", "1", "2"),
+    ...pkg("가격 · DELUXE", "소개글 3종 + 메뉴 설명", "플레이스·인스타·배달앱 소개글 3종 + 메뉴 설명 10개", "19900", "2", "2"),
+    ...pkg("가격 · PREMIUM", "표준 + 영어·중국어", "표준 전부 + 외국인 손님용 영어·중국어 메뉴 문구 + 리뷰 답글 예시 10개", "39000", "2", "3"),
+    { l: "서비스 설명", c: T.desc2 },
+    { l: "요청사항 (질문)", c: T.ask2 },
+    { h: "서비스 3 · 가게 장부 엑셀" },
+    { l: "카테고리", n: "IT·프로그래밍 → 엑셀·스프레드시트(업무 자동화)와 가장 가까운 칸" },
+    { l: "제목", c: "가게 장부 엑셀, 매출·지출·재고 자동 계산" },
+    { l: "검색 키워드", c: "엑셀 장부, 가게 장부, 매출 관리 엑셀, 재고 관리 엑셀, 자영업 장부, 엑셀 자동화, 구글 시트" },
+    { l: "대표 이미지", img: "3_대표이미지_엑셀장부.png" },
+    ...pkg("가격 · STANDARD", "완성 장부", "매출·지출·재고·월별 그래프가 들어 있는 완성 파일", "9900", "1", "1"),
+    ...pkg("가격 · DELUXE", "우리 가게 맞춤", "품목·지출 분류·결제수단을 우리 가게에 맞게 고쳐 드림", "29000", "2", "2"),
+    ...pkg("가격 · PREMIUM", "새로 만들기", "급여·예약·거래처 등 필요한 탭을 더해 새로 만들어 드림", "59000", "3", "3"),
+    { l: "서비스 설명", c: T.desc3 }
+  ]}
+];
+
+// 게시용 사본은 이미지 이름을 영문으로 둔다. 저장소에서 열면 한글 원본 이름으로 다시 찾는다.
+const ASCII = {
+  "1_대표이미지_홈페이지.png": "main-1.png", "2_대표이미지_가게문구.png": "main-2.png", "3_대표이미지_엑셀장부.png": "main-3.png",
+  "상세1_차별점.png": "detail-1.png", "상세2_진행과정.png": "detail-2.png", "상세3_포함내용.png": "detail-3.png", "상세4_샘플3종.png": "detail-4.png",
+  "포트폴리오1_카페_대표.png": "pf-1.png", "포트폴리오1_카페_전체화면.jpg": "pf-1-full.jpg",
+  "포트폴리오2_학원_대표.png": "pf-2.png", "포트폴리오2_학원_전체화면.jpg": "pf-2-full.jpg",
+  "포트폴리오3_1인스튜디오_대표.png": "pf-3.png", "포트폴리오3_1인스튜디오_전체화면.jpg": "pf-3-full.jpg",
+  "포트폴리오4_홍보키트.png": "pf-4.png"
+};
+const KEY = "kmong-helper-done";
+let done = [];
+try { done = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { done = []; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} };
+
+const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
+
+function field(f) {
+  if (f.h) return el("div", "h", f.h);
+  const box = el("div", "f");
+  const row = el("div", "row");
+  row.append(el("span", "lb", f.l));
+  box.append(row);
+  if (f.n) box.append(el("div", "note", f.n));
+  if (f.img) {
+    const w = el("div", "img");
+    const im = el("img"); im.alt = f.img; im.loading = "lazy";
+    im.onerror = () => { im.onerror = null; im.src = "images/" + f.img; };
+    im.src = "images/" + (ASCII[f.img] || f.img);
+    w.append(im, el("span", null, f.img));
+    box.append(w);
+  }
+  if (f.c != null) {
+    const ta = el("textarea"); ta.readOnly = true; ta.value = f.c; ta.rows = 1;
+    const b = el("button", "cp", "복사"); b.type = "button";
+    b.addEventListener("click", () => {
+      const flash = (t, ok) => { b.textContent = t; b.classList.toggle("ok", ok); setTimeout(() => { b.textContent = "복사"; b.classList.remove("ok"); }, 1600); };
+      const legacy = () => {
+        ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length);
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) {}
+        if (ok) { ta.blur(); flash("복사됨", true); } else flash("길게 눌러 복사", false);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(f.c).then(() => flash("복사됨", true), legacy);
+      else legacy();
+    });
+    row.append(b);
+    box.append(ta);
+  }
+  return box;
+}
+
+const fit = ta => { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight + 2, 260) + "px"; };
+const fitOpen = () => document.querySelectorAll("details[open] textarea").forEach(fit);
+addEventListener("resize", fitOpen);
+if (document.fonts) document.fonts.ready.then(fitOpen);
+const root = document.getElementById("steps");
+function progress() {
+  const n = done.filter(Boolean).length;
+  document.getElementById("prog").textContent = `${n} / ${STEPS.length} 단계 완료`;
+  document.getElementById("barfill").style.width = (n / STEPS.length * 100) + "%";
+}
+STEPS.forEach((s, i) => {
+  const d = el("details", "step" + (done[i] ? " done" : ""));
+  if (i === 0 && !done[0]) d.open = true;
+  d.addEventListener("toggle", () => { if (d.open) d.querySelectorAll("textarea").forEach(fit); });
+  const sum = el("summary");
+  const st = el("div", "st"); st.append(el("b", null, s.t), el("span", null, s.s));
+  sum.append(el("span", "num", String(i + 1)), st);
+  const body = el("div", "body");
+  body.append(el("div", "where", s.where), ...s.f.map(field));
+  const btn = el("button", "done-btn", done[i] ? "완료했어요 ✓" : "이 단계 끝났어요"); btn.type = "button";
+  btn.addEventListener("click", () => {
+    done[i] = !done[i]; save();
+    d.classList.toggle("done", !!done[i]);
+    btn.textContent = done[i] ? "완료했어요 ✓" : "이 단계 끝났어요";
+    progress();
+    if (done[i]) { d.open = false; const next = root.children[i + 1]; if (next) { next.open = true; next.scrollIntoView({ behavior: "smooth", block: "start" }); } }
+  });
+  body.append(btn);
+  d.append(sum, body);
+  root.append(d);
+});
+progress();
+}
+</script>
+</body>
+</html>

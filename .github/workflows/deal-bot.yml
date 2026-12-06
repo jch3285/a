@@ -1,8 +1,9 @@
 name: deal-bot
 
 on:
-  schedule:
-    - cron: "3-59/10 * * * *"   # 10분마다: 쿠팡 0원·오류 알림 (+ 오더 보고용 글 모으기)
+  # 자동 실행 정지(2026-12-06 사용자 요청). 다시 켜려면 아래 두 줄의 # 를 지운다.
+  # schedule:
+  #   - cron: "3-59/10 * * * *"   # 10분마다: 쿠팡 0원·오류 알림 (+ 오더 보고용 글 모으기)
   workflow_dispatch:            # 오더: Actions 탭 > deal-bot > Run workflow
     inputs:
       mode:

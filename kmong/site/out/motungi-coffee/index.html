@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>모퉁이 커피 | 망원동 작은 로스터리 카페</title><meta name="description" content="매일 아침 직접 볶는 원두로 내리는 망원동 골목 카페. 시그니처 크림라떼, 바스크 치즈케이크, 원두 택배 주문."><meta property="og:type" content="website"><meta property="og:title" content="모퉁이 커피 | 망원동 작은 로스터리 카페"><meta property="og:description" content="매일 아침 직접 볶는 원두로 내리는 망원동 골목 카페. 시그니처 크림라떼, 바스크 치즈케이크, 원두 택배 주문."><meta name="theme-color" content="#FBF6EF"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23B4532A%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-size%3D%2234%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%3E%EB%AA%A8%3C/text%3E%3C/svg%3E"><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap"><style>:root{--bg:#FBF6EF;--surface:#FFFFFF;--ink:#2A2019;--muted:#6F6258;--line:#E9DFD3;--accent:#B4532A;--accent-ink:#FFFFFF;--accent-soft:#F6E5D8;--hl:#F2C46D;--head:'Gowun Batang',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+.sample{background:var(--ink);color:var(--bg);font-size:12px;text-align:center;padding:6px 12px;letter-spacing:.01em}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;flex-direction:column;line-height:1.2}
+.brand b{font-family:var(--head);font-size:19px;font-weight:700;letter-spacing:-.01em}
+.brand small{font-size:10px;letter-spacing:.2em;color:var(--muted)}
+.nav{display:none;gap:30px;font-size:15px;color:var(--muted)}
+.nav a:hover{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 15px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:14px;font-weight:600}
+.pill .i{width:17px;height:17px}
+.hero{padding:34px 0 44px}
+.hero .wrap{display:grid;gap:30px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--accent)}
+.eyebrow:before{content:"";width:18px;height:2px;background:currentColor;border-radius:2px}
+h1{font-family:var(--head);font-size:clamp(31px,8.4vw,54px);line-height:1.25;letter-spacing:-.025em;margin:14px 0;font-weight:700}
+.lead{font-size:16.5px;color:var(--muted);max-width:34em}
+.status{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 24px}
+.chip{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13.5px;font-weight:500}
+.chip .i{width:16px;height:16px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:#A1A1AA}
+.dot.on{background:#16A34A;box-shadow:0 0 0 3px rgba(22,163,74,.18)}
+.cta{display:grid;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 22px;border-radius:15px;font-size:16.5px;font-weight:700;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn .i{width:20px;height:20px}
+.btn.primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 10px 22px -10px var(--accent)}
+.btn.ghost{background:var(--surface);border:1.5px solid var(--line)}
+.art{border-radius:28px;background:var(--accent-soft);overflow:hidden;aspect-ratio:4/3}
+.art svg{width:100%;height:100%}
+.art img{display:block;width:100%;height:100%;object-fit:cover}
+.ph{display:grid;place-items:center;align-content:center;gap:10px;color:var(--accent);font-size:15px;font-weight:600;text-align:center;border:2px dashed color-mix(in srgb,var(--accent) 35%,transparent)}
+.ph .i{width:36px;height:36px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gallery img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:var(--line)}
+.f-a{fill:var(--accent)}.f-i{fill:var(--ink)}.f-w{fill:var(--surface)}.f-l{fill:var(--line)}.f-h{fill:var(--hl)}.f-hl{fill:var(--hl)}
+.s-i{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.s-m{stroke:var(--muted);stroke-width:3;stroke-linecap:round;opacity:.55}
+.s-w{stroke:var(--surface);stroke-width:2;stroke-linecap:round}
+.s-l{stroke:var(--line);stroke-width:2}
+.s-a{stroke:var(--accent);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.s-r{stroke:var(--ink);stroke-width:9}
+.sym{font:700 34px Pretendard,sans-serif;fill:var(--accent)}
+.notice{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:18px;background:var(--ink);color:var(--bg)}
+.notice .i{color:var(--hl);margin-top:1px}
+.notice b{display:block;font-size:16px;margin-bottom:2px}
+.notice p{font-size:14.5px;opacity:.82}
+section{padding:56px 0}
+[id]{scroll-margin-top:72px}
+.sec-head{margin-bottom:26px}
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:.14em;color:var(--accent)}
+.sec-head h2{font-family:var(--head);font-size:clamp(25px,6.6vw,38px);line-height:1.3;letter-spacing:-.02em;margin-top:8px}
+.sec-head p{color:var(--muted);margin-top:8px}
+.feats{display:grid;gap:12px}
+.feat{display:flex;gap:16px;align-items:flex-start;padding:20px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.ic{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--accent-soft);color:var(--accent);flex:none}
+.feat h3{font-size:17px;font-weight:700;margin-bottom:3px}
+.feat p{font-size:14.5px;color:var(--muted)}
+.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about{display:grid;gap:22px}
+.about .who{display:flex;align-items:center;gap:14px}
+.avatar{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-family:var(--head);font-size:26px;font-weight:700;flex:none}
+.about .who b{display:block;font-size:16px}
+.about .who span{font-size:13.5px;color:var(--muted)}
+.about blockquote{font-family:var(--head);font-size:clamp(21px,5.4vw,28px);line-height:1.45;letter-spacing:-.015em}
+.about p{color:var(--muted);font-size:15.5px}
+.menu{display:grid;gap:34px}
+.group h3{display:flex;align-items:center;gap:12px;font-size:13.5px;font-weight:700;color:var(--muted);letter-spacing:.04em;margin-bottom:4px}
+.group h3:after{content:"";flex:1;height:1px;background:var(--line)}
+.item{padding:14px 0;border-bottom:1px dashed var(--line)}
+.item:last-child{border-bottom:0}
+.item .row{display:flex;align-items:baseline;gap:8px}
+.item .nm{font-size:17px;font-weight:600}
+.badge{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--accent);color:var(--accent-ink);white-space:nowrap;align-self:center}
+.item .sp{flex:1}
+.item .pr{font-size:16.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.item .ds{font-size:14px;color:var(--muted);margin-top:2px}
+.note{font-size:13px;color:var(--muted);margin-top:18px}
+.steps{display:grid;gap:12px;counter-reset:s}
+.step{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border-radius:18px;background:var(--bg);border:1px solid var(--line)}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:15px;flex:none}
+.step b{display:block;font-size:16.5px}
+.step p{font-size:14.5px;color:var(--muted)}
+.reviews{display:grid;grid-auto-flow:column;grid-auto-columns:84%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 12px;margin:0 -20px;scrollbar-width:none}
+.reviews::-webkit-scrollbar{display:none}
+.rv{scroll-snap-align:center;padding:22px;border-radius:18px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.stars{display:flex;gap:2px;color:#F5A524}
+.stars .i{width:17px;height:17px}
+.rv q{font-size:15.5px;quotes:none}
+.rv .by{font-size:13px;color:var(--muted);margin-top:auto}
+.info{display:grid;gap:14px}
+.card{padding:22px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.card h3{display:flex;align-items:center;gap:8px;font-size:16.5px;font-weight:700;margin-bottom:10px}
+.card h3 .i{width:20px;height:20px;color:var(--accent)}
+.hours{list-style:none}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hours li:last-child{border-bottom:0}
+.hours li.today{font-weight:700}
+.hours li.today span:first-child:after{content:"오늘";margin-left:8px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--accent);color:var(--accent-ink);vertical-align:2px}
+.hours .off{color:var(--muted)}
+.addr{font-size:16.5px;font-weight:600}
+.copy{margin-left:4px;font:600 13px Pretendard,sans-serif;color:var(--accent);background:none;border:0;cursor:pointer;padding:4px}
+.ways{list-style:none;margin:10px 0 16px;display:grid;gap:5px}
+.ways li{display:flex;gap:8px;font-size:14.5px;color:var(--muted)}
+.ways li:before{content:"·";font-weight:700;color:var(--accent)}
+.maps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.maps a{display:flex;align-items:center;justify-content:center;gap:6px;height:48px;border-radius:12px;border:1.5px solid var(--line);font-size:14.5px;font-weight:600;background:var(--bg)}
+.maps .i{width:18px;height:18px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;font-size:16px;font-weight:600;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-size:24px;font-weight:400;line-height:1;color:var(--accent);transition:transform .2s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details p{padding:0 0 18px;color:var(--muted);font-size:15px}
+.final{padding:12px 0 64px}
+.final .box{padding:36px 24px;border-radius:26px;background:var(--accent);color:var(--accent-ink);text-align:center}
+.final h2{font-family:var(--head);font-size:clamp(24px,6.2vw,36px);line-height:1.3;letter-spacing:-.02em}
+.final p{opacity:.88;margin:10px auto 24px;max-width:30em}
+.final .btn{background:var(--accent-ink);color:var(--accent);max-width:360px;margin:0 auto}
+footer{padding:28px 0 124px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line)}
+footer p+p{margin-top:4px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--surface);background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:54px;border-radius:13px;font-size:12px;font-weight:600}
+.bar a .i{width:21px;height:21px}
+.bar a.main{flex-direction:row;gap:7px;background:var(--accent);color:var(--accent-ink);font-size:15px;font-weight:700}
+@media (min-width:900px){
+.nav{display:flex}
+.hero{padding:72px 0 84px}
+.hero .wrap{grid-template-columns:1.05fr .95fr;align-items:center;gap:60px}
+.cta{grid-template-columns:auto auto;justify-content:start}
+section{padding:88px 0}
+.feats{grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{flex-direction:column;padding:28px}
+.about{grid-template-columns:.9fr 1.1fr;align-items:center;gap:56px}
+.menu{grid-template-columns:1fr 1fr;gap:30px 60px}
+.steps{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.step{flex-direction:column}
+.reviews{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;padding:0}
+.info{grid-template-columns:1fr 1fr;gap:16px}
+.gallery{grid-template-columns:repeat(4,1fr);gap:12px}
+.final .box{padding:60px}
+.bar{display:none}
+footer{padding-bottom:40px}
+}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "CafeOrCoffeeShop", "name": "모퉁이 커피", "description": "매일 아침 직접 볶는 원두로 내리는 망원동 골목 카페. 시그니처 크림라떼, 바스크 치즈케이크, 원두 택배 주문.", "telephone": "010-0000-0000", "address": "서울 마포구 망원동 (샘플 주소)", "openingHours": ["Tu 08:00-21:00", "We 08:00-21:00", "Th 08:00-21:00", "Fr 08:00-21:00", "Sa 10:00-21:00", "Su 10:00-20:00"]}</script></head><body><div class="sample">포트폴리오용 샘플 페이지입니다 · 가상의 가게예요</div><header class="top"><div class="wrap"><a class="brand" href="#"><b>모퉁이 커피</b><small>MOTUNGI COFFEE</small></a><nav class="nav"><a href="#about">소개</a><a href="#menu">메뉴</a><a href="#reviews">후기</a><a href="#info">오시는 길</a></nav><a class="pill" href="tel:01000000000"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.8l1.5 4-2 1.6a11 11 0 0 0 6 6l1.6-2 4 1.5v2.8a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1z"/></svg>전화</a></div></header><main><section class="hero"><div class="wrap"><div><span class="eyebrow">망원동 골목 끝, 작은 로스터리</span><h1>오늘 볶은 원두로<br>한 잔씩 내립니다</h1><p class="lead">모퉁이 커피는 매일 아침 그날 쓸 만큼만 원두를 볶아요. 산미가 부드러운 하우스 블렌드와 직접 구운 디저트를 준비해 두었습니다.</p><div class="status"><span class="chip" id="open-status"><span class="dot"></span><span class="tx">영업시간 확인</span></span><span class="chip"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>망원역 도보 7분</span></div><div class="cta"><a class="btn primary" href="#"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H10l-6 4z"/><path d="M8.5 10.8h.01M12 10.8h.01M15.5 10.8h.01"/></svg>카톡으로 원두 주문</a><a class="btn ghost" href="#menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3.5c-.8 1 .8 2 0 3M12.5 3.5c-.8 1 .8 2 0 3"/></svg>메뉴 보기</a></div></div><div class="art"><svg viewBox="0 0 400 300" aria-hidden="true">
+<circle cx="338" cy="58" r="74" class="f-w" opacity=".6"/><circle cx="46" cy="262" r="58" class="f-a" opacity=".1"/>
+<ellipse cx="196" cy="240" rx="122" ry="23" class="f-w s-i"/><ellipse cx="196" cy="236" rx="72" ry="10" class="f-l"/>
+<path d="M118 130H270v30c0 46-31 74-76 74s-76-28-76-74z" class="f-w s-i"/>
+<path d="M270 144c38-2 42 56-8 58" class="s-i" fill="none"/>
+<ellipse cx="194" cy="130" rx="76" ry="15" class="f-i s-i"/><ellipse cx="194" cy="131" rx="63" ry="10.5" class="f-a"/>
+<path d="M194 139c-11-6-15-11-11-15 3-3 8-2 11 2 3-4 8-5 11-2 4 4 0 9-11 15z" class="f-w"/>
+<path d="M168 106c-10-14 10-22 0-38M194 100c-10-14 10-22 0-40M220 106c-10-14 10-22 0-38" class="s-m" fill="none"/>
+<g transform="translate(64 212) rotate(-25)"><ellipse rx="14" ry="9.5" class="f-i"/><path d="M-11 0c7-4 15 4 22 0" class="s-w" fill="none"/></g>
+<g transform="translate(96 244) rotate(18)"><ellipse rx="12" ry="8" class="f-a"/><path d="M-9 0c6-3 12 3 18 0" class="s-w" fill="none"/></g>
+<g transform="translate(330 224) rotate(35)"><ellipse rx="14" ry="9.5" class="f-i"/><path d="M-11 0c7-4 15 4 22 0" class="s-w" fill="none"/></g>
+<g transform="translate(350 188) rotate(-12)"><ellipse rx="11" ry="7.5" class="f-a"/><path d="M-8 0c5-3 11 3 16 0" class="s-w" fill="none"/></g>
+</svg></div></div></section><div class="wrap"><div class="notice"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l7 4V6L7 10z"/><path d="M17.5 9.5a3.5 3.5 0 0 1 0 5"/></svg><div><b>12월 한정, 뱅쇼가 나왔어요</b><p>통계피와 오렌지를 넣고 오래 끓였어요. 무알코올로도 주문할 수 있어요 · 7,000원</p></div></div></div><section id="feat"><div class="wrap"><div class="feats"><div class="feat"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3.5c-.8 1 .8 2 0 3M12.5 3.5c-.8 1 .8 2 0 3"/></svg></span><div><h3>매일 아침 직접 로스팅</h3><p>그날 쓸 만큼만 볶아서 가장 맛있을 때 내려 드려요.</p></div></div><div class="feat"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="10.5" r="1.7"/><circle cx="10.3" cy="6.5" r="1.7"/><circle cx="14.3" cy="6.5" r="1.7"/><circle cx="17.5" cy="10.5" r="1.7"/><path d="M12 11.5c-3 0-5 3.6-5 5.6 0 1.5 1.4 2.1 2.5 2.1s1.5-.7 2.5-.7 1.5.7 2.5.7 2.5-.6 2.5-2.1c0-2-2-5.6-5-5.6z"/></svg></span><div><h3>반려견 동반 테라스</h3><p>테라스 자리는 반려견과 함께 앉으실 수 있어요.</p></div></div><div class="feat"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8.5l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8.5"/></svg></span><div><h3>원두 택배 주문</h3><p>카톡으로 주문하시면 볶은 다음 날 보내 드려요.</p></div></div></div></div></section><section id="about" class="alt"><div class="wrap about"><div><span class="kicker">OUR STORY</span><blockquote style="margin-top:12px">동네 모퉁이에서<br>6년째 커피를 볶고 있어요</blockquote></div><div><p>처음엔 원두 볶는 냄새가 좋아서 시작했어요. 지금은 아침마다 들러 주시는 이웃 덕분에 문을 엽니다. 커피 맛이 매일 조금씩 다른 건 그날 볶았기 때문이에요.</p><div class="who" style="margin-top:20px"><span class="avatar">모</span><div><b>로스터 홍길동</b><span>모퉁이 커피 대표 (샘플)</span></div></div></div></div></section><section id="menu"><div class="wrap"><div class="sec-head"><span class="kicker">MENU</span><h2>메뉴</h2><p>모든 커피는 디카페인으로 바꿀 수 있어요 (+500원).</p></div><div class="menu"><div class="group"><h3>커피</h3><div class="item"><div class="row"><span class="nm">아메리카노</span><span class="sp"></span><span class="pr">4,000원</span></div><p class="ds">하우스 블렌드 · 고소하고 부드러운 산미</p></div><div class="item"><div class="row"><span class="nm">카페라떼</span><span class="sp"></span><span class="pr">4,800원</span></div></div><div class="item"><div class="row"><span class="nm">모퉁이 크림라떼</span><span class="badge">시그니처</span><span class="sp"></span><span class="pr">5,800원</span></div><p class="ds">직접 만든 바닐라 크림을 올린 대표 메뉴</p></div><div class="item"><div class="row"><span class="nm">오늘의 핸드드립</span><span class="sp"></span><span class="pr">6,000원</span></div><p class="ds">싱글 오리진 2종 중에서 고르세요</p></div></div><div class="group"><h3>디저트</h3><div class="item"><div class="row"><span class="nm">바스크 치즈케이크</span><span class="badge">인기</span><span class="sp"></span><span class="pr">6,500원</span></div><p class="ds">겉은 진하게, 속은 촉촉하게</p></div><div class="item"><div class="row"><span class="nm">소금빵</span><span class="sp"></span><span class="pr">3,500원</span></div><p class="ds">오전 11시, 오후 3시 두 번 구워요</p></div><div class="item"><div class="row"><span class="nm">휘낭시에</span><span class="sp"></span><span class="pr">2,800원</span></div></div></div></div></div></section><section id="reviews"><div class="wrap"><div class="sec-head"><span class="kicker">REVIEW</span><h2>손님들이 남긴 말</h2></div><div class="reviews"><figure class="rv"><div class="stars"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6z" fill="currentColor" stroke="none"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6z" fill="currentColor" stroke="none"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6z" fill="currentColor" stroke="none"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6z" fill="currentColor" stroke="none"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6z" fill="currentColor" stroke="none"/></svg></div><q>크림라떼 때문에 일부러 망원까지 와요. 단골이 된 지 1년째예요.</q><figcaption class="by">단골 손님</figcaption></figure><figure class="rv"><div class="stars"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6z" fill="currentColor" stroke="none"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6z" fill="currentColor" stroke="none"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6z" fill="currentColor" stroke="none"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6z" fill="currentColor" stroke="none"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6z" fill="currentColor" stroke="none"/></svg></div><q>강아지랑 테라스에 앉아 있기 좋아요. 사장님이 물그릇도 챙겨 주셨어요.</q><figcaption class="by">반려견과 온 손님</figcaption></figure><figure class="rv"><div class="stars"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6z" fill="currentColor" stroke="none"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6z" fill="currentColor" stroke="none"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6z" fill="currentColor" stroke="none"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6z" fill="currentColor" stroke="none"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6z" fill="currentColor" stroke="none"/></svg></div><q>원두를 택배로 받아서 집에서도 마셔요. 산미가 과하지 않아서 좋아요.</q><figcaption class="by">원두 주문 손님</figcaption></figure></div></div></section><section id="info" class="alt"><div class="wrap"><div class="sec-head"><span class="kicker">VISIT</span><h2>찾아오시는 길</h2></div><div class="info"><div class="card"><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>영업시간</h3><ul class="hours"><li data-day="mon"><span>월요일</span><span><span class="off">휴무</span></span></li><li data-day="tue"><span>화요일</span><span>08:00 – 21:00</span></li><li data-day="wed"><span>수요일</span><span>08:00 – 21:00</span></li><li data-day="thu"><span>목요일</span><span>08:00 – 21:00</span></li><li data-day="fri"><span>금요일</span><span>08:00 – 21:00</span></li><li data-day="sat"><span>토요일</span><span>10:00 – 21:00</span></li><li data-day="sun"><span>일요일</span><span>10:00 – 20:00</span></li></ul><p class="note" style="margin-top:10px">주문은 문 닫기 30분 전까지 받아요.</p></div><div class="card"><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>위치</h3><p class="addr">서울 마포구 망원동 (샘플 주소)<button class="copy" type="button" data-addr="서울 마포구 망원동 (샘플 주소)">주소 복사</button></p><ul class="ways"><li>망원역 2번 출구에서 걸어서 7분</li><li>주차장이 없어요. 근처 공영주차장을 이용해 주세요.</li></ul><div class="maps"><a href="https://map.naver.com/p/search/%EB%A7%9D%EC%9B%90%EC%97%AD" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l16-7-7 16-2-7z"/></svg>네이버 지도</a><a href="https://map.kakao.com/link/search/%EB%A7%9D%EC%9B%90%EC%97%AD" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l16-7-7 16-2-7z"/></svg>카카오맵</a></div></div></div></div></section><section class="faq"><div class="wrap"><div class="sec-head"><span class="kicker">FAQ</span><h2>자주 묻는 질문</h2></div><details><summary>단체 주문이나 케이크 예약이 되나요?</summary><p>하루 전까지 카톡으로 말씀해 주시면 준비해 드려요.</p></details><details><summary>노트북 작업을 해도 되나요?</summary><p>평일에는 편하게 이용하세요. 주말 오후에는 2시간까지 부탁드려요.</p></details></div></section><section class="final"><div class="wrap"><div class="box"><h2>오늘도 모퉁이에서 기다릴게요</h2><p>원두 주문과 단체 예약은 카톡으로 편하게 물어보세요.</p><a class="btn" href="#"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H10l-6 4z"/><path d="M8.5 10.8h.01M12 10.8h.01M15.5 10.8h.01"/></svg>카톡으로 문의하기</a></div></div></section></main><footer><div class="wrap"><p>상호 모퉁이 커피 · 대표 홍길동 · 사업자등록번호 000-00-00000 (샘플)</p></div></footer><nav class="bar" aria-label="바로가기"><a href="tel:01000000000"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.8l1.5 4-2 1.6a11 11 0 0 0 6 6l1.6-2 4 1.5v2.8a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1z"/></svg>전화</a><a href="https://map.naver.com/p/search/%EB%A7%9D%EC%9B%90%EC%97%AD" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l16-7-7 16-2-7z"/></svg>길찾기</a><a class="main" href="#"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H10l-6 4z"/><path d="M8.5 10.8h.01M12 10.8h.01M15.5 10.8h.01"/></svg>카톡 주문</a></nav><script>
+(function(){
+var H={"mon": [], "tue": [["08:00", "21:00"]], "wed": [["08:00", "21:00"]], "thu": [["08:00", "21:00"]], "fri": [["08:00", "21:00"]], "sat": [["10:00", "21:00"]], "sun": [["10:00", "20:00"]]},W={"open": "지금 영업 중", "closed": "오늘 영업이 끝났어요", "off": "오늘은 쉬는 날이에요", "opens": "에 문을 열어요"},K=["sun","mon","tue","wed","thu","fri","sat"];
+var p={};new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Seoul",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+var d={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[p.weekday],t=(parseInt(p.hour,10)%24)*60+parseInt(p.minute,10),day=K[d];
+function m(s){var a=s.split(":");return a[0]*60+ +a[1]}
+var li=document.querySelector('.hours li[data-day="'+day+'"]');if(li)li.className="today";
+var R=H[day]||[],msg=R.length?W.closed:W.off,on=false;
+for(var i=0;i<R.length;i++){var a=m(R[i][0]),b=m(R[i][1]);if(b<=a)b+=1440;
+if(t>=a&&t<b){on=true;msg=W.open+" · "+R[i][1]+"까지";break}
+if(t<a){msg=R[i][0]+W.opens;break}}
+var el=document.getElementById("open-status");
+if(el){el.querySelector(".tx").textContent=msg;if(on)el.querySelector(".dot").classList.add("on")}
+var c=document.querySelector(".copy");
+if(c)c.addEventListener("click",function(){if(!navigator.clipboard)return;navigator.clipboard.writeText(c.getAttribute("data-addr")).then(function(){c.textContent="복사됨";setTimeout(function(){c.textContent="주소 복사"},1500)})});
+})();
+</script></body></html>

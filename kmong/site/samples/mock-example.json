@@ -1,0 +1,7 @@
+{"slug": "haengbok-bunsik", "theme": "warm", "name": "행복분식", "name_en": "HAENGBOK BUNSIK",
+ "eyebrow": "역곡역 앞 30년 분식집",
+ "headline": "매일 아침 만드는\n떡볶이 한 접시",
+ "lead": "쌀떡과 직접 끓인 양념으로 매일 아침 새로 만들어요. 포장 주문은 전화 한 통이면 10분 안에 준비해 드려요.",
+ "short_location": "역곡역 1번 출구 앞",
+ "cta": {"label": "전화로 포장 주문", "short": "전화 주문", "href": "#", "icon": "phone"},
+ "cta2": {"label": "메뉴 보기", "href": "#menu", "icon": "arrow"}}

@@ -2,3 +2,8 @@ deals/state/
 __pycache__/
 # 판매용 상품 파일: 공개 저장소에 올리면 누구나 공짜로 받아 갈 수 있다
 money/*.xlsx
+# 크몽: 손님 정보와 작업용 임시 파일 (공개 저장소라 올리지 않는다)
+kmong/site/orders/
+kmong/site/tools/.fonts/
+kmong/site/tools/.shots/
+kmong/site/tools/.tmp/
